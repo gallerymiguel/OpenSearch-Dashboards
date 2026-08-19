@@ -903,6 +903,7 @@ describe('conditional compression', () => {
         .set('accept-encoding', 'gzip')
         .set('referer', 'http://asdf$%^');
 
+      expect(response.status).toBe(200);
       expect(response.header).not.toHaveProperty('content-encoding');
     });
   });

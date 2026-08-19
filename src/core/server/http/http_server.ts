@@ -301,8 +301,12 @@ export class HttpServer {
       this.server.ext('onRequest', (request, h) => {
         const { referrer } = request.info;
         if (referrer !== '') {
-          const { hostname } = new URL('', referrer);
-          if (!hostname || !list.includes(hostname)) {
+          try {
+            const { hostname } = new URL('', referrer);
+            if (!hostname || !list.includes(hostname)) {
+              request.info.acceptEncoding = '';
+            }
+          } catch {
             request.info.acceptEncoding = '';
           }
         }
